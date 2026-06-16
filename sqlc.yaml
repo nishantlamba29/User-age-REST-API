@@ -1,0 +1,19 @@
+# SQLC Configuration File
+# SQLC reads this file to know how to generate Go code from SQL queries.
+#
+# How SQLC works:
+#   1. You write SQL queries in .sql files (see db/queries/query.sql)
+#   2. You run `sqlc generate`
+#   3. SQLC reads your queries and generates type-safe Go code
+#
+# This means you write SQL, and SQLC gives you Go functions — no manual SQL parsing!
+
+version: "2"
+sql:
+  - engine: "mysql"                  # We're using MySQL as our database
+    queries: "db/queries/"           # Folder containing our SQL query files
+    schema: "db/migrations/"         # Folder containing our table schemas
+    gen:
+      go:
+        package: "sqlc"              # The Go package name for generated code
+        out: "db/sqlc"               # Where to put the generated Go files
